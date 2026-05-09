@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrated Science Investigations – Criterion B & C</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2e23;
+    --cream: #f8f5ef;
+    --accent: #2d6a4f;
+    --accent2: #40916c;
+    --gold: #709d7f;
+    --muted: #6b7280;
+    --border: #d4c9b8;
+    --table-head: #2d6a4f;
+    --table-stripe: #f0f7f4;
+    --criterion-b: #1b4332;
+    --criterion-c: #1b4332;
+    --nav-bg:#1a2e23;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  /* ── Navigation ── */
+  #nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 1.5rem;
+    height: 56px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+  #nav::-webkit-scrollbar { height: 3px; }
+  #nav::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-btn {
+    color: rgba(255,255,255,0.7);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.78rem;
+    padding: 0 0.9rem;
+    height: 56px;
+    white-space: nowrap;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover { color: #fff; }
+  .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── Page Container ── */
+  .page {
+    display: none;
+    padding-top: 56px;
+    min-height: 100vh;
+  }
+  .page.active { display: block; }
+
+  /* ── Hero Banner ── */
+  .hero {
+    background: linear-gradient(135deg, var(--ink) 0%, #16213e 50%, #0f3460 100%);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b5963e' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .hero-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    opacity: 0.9;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 760px;
+    margin: 0 auto 0.75rem;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.95rem;
+    max-width: 620px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ── Content Layout ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── Section Labels ── */
+  .criterion-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+    padding: 0.8rem 1.25rem;
+    border-radius: 6px;
+    color: #fff;
+  }
+  .criterion-banner.b { background: var(--criterion-b); }
+  .criterion-banner.c { background: var(--criterion-c); }
+  .criterion-banner .cb-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    opacity: 0.9;
+    line-height: 1;
+  }
+  .criterion-banner .cb-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* ── Section Headings ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin: 2rem 0 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .rq-box {
+    background: #fff;
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0.5rem 0 1.5rem;
+    font-style: italic;
+    color: #333;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .hyp-box {
+    background: #fff8ee;
+    border-left: 4px solid var(--gold);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0.5rem 0 1.5rem;
+    color: #333;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  p { margin-bottom: 0.9rem; color: #333; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── Variable Cards ── */
+  .var-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+  @media(max-width:600px){ .var-grid { grid-template-columns: 1fr; } }
+
+  .var-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    border-top: 3px solid var(--accent);
+  }
+  .var-card.dv { border-top-color: var(--gold); }
+  .var-card h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  .var-card.dv h4 { color: var(--gold); }
+  .var-card strong { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .var-card p { font-size: 0.875rem; color: var(--muted); margin: 0; }
+
+  /* ── Tables ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.9rem;
+  }
+  thead th {
+    background: var(--table-head);
+    color: #fff;
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  tbody td {
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid #e8e3d9;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #e8f5ee; transition: background 0.15s; }
+
+  /* Control variable table */
+  .cv-table thead th:first-child { width: 22%; }
+  .cv-table thead th:nth-child(2) { width: 38%; }
+
+  /* ── Materials Table ── */
+  .mat-table thead th:first-child { width: 55%; }
+
+  /* ── Procedure ── */
+  .procedure-list {
+    counter-reset: step;
+    list-style: none;
+    margin: 0.5rem 0 1.5rem;
+  }
+  .procedure-list li {
+    counter-increment: step;
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  .procedure-list li::before {
+    content: counter(step);
+    background: var(--accent);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── Risk Box ── */
+  .risk-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+  @media(max-width:600px){ .risk-box { grid-template-columns: 1fr; } }
+  .risk-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  .risk-item.risk { border-top: 3px solid #dc2626; }
+  .risk-item.safety { border-top: 3px solid #16a34a; }
+  .risk-item h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .risk-item.risk h4 { color: #dc2626; }
+  .risk-item.safety h4 { color: #16a34a; }
+  .risk-item p { font-size: 0.87rem; margin: 0; color: #333; }
+
+  /* ── Sample Calc Box ── */
+  .calc-box {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+  .calc-box .calc-title {
+    font-family: 'Source Serif 4', serif;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  /* ── Graph Spec ── */
+  .graph-spec {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--border);
+    margin: 0.8rem 0 1.5rem;
+    font-size: 0.88rem;
+    color: #333;
+  }
+  .graph-spec ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+  .graph-spec li { margin-bottom: 0.2rem; }
+
+  /* ── Evaluation Strands ── */
+  .strand {
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  .strand-header {
+    background: var(--criterion-c);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .strand-body {
+    background: #fff;
+    padding: 1rem 1.1rem;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  .strand-body p { margin-bottom: 0.7rem; }
+  .strand-body p:last-child { margin-bottom: 0; }
+
+  /* ── Home Page ── */
+  .home-hero {
+    background: linear-gradient(160deg, var(--ink) 0%, #0d2137 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 40px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .home-hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .home-hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 3rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .inv-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.4rem 1.3rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--accent);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .inv-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .inv-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .inv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .inv-card p { font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.5; }
+  .inv-card .arrow {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    background: var(--table-stripe);
+    color: var(--accent);
+    border: 1px solid #c6e0d4;
+  }
+
+  /* divider */
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav id="nav">
+  <span class="nav-brand">Bio Investigations</span>
+  <button class="nav-btn active" onclick="showPage('home')">Home</button>
+  <button class="nav-btn" onclick="showPage('inv1')">1 · Transpiration & Temperature</button>
+  <button class="nav-btn" onclick="showPage('inv2')">2 · Photosynthesis & Light</button>
+  <button class="nav-btn" onclick="showPage('inv3')">3 · Respiration & Glucose</button>
+  <button class="nav-btn" onclick="showPage('inv4')">4 · Caffeine & Reaction Time</button>
+  <button class="nav-btn" onclick="showPage('inv5')">5 · Heart Rate & Reaction Time</button>
+  <button class="nav-btn" onclick="showPage('inv6')">6 · Transpiration & Photosynthesis</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════ -->
+<div id="home" class="page active">
+  <div class="home-hero">
+    <div style="font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.7rem;">IB Biology · MYP Science</div>
+    <h1>Criterion B &amp; C<br>Investigations</h1>
+    <p>Six complete scientific investigations covering plant physiology and human biology</p>
+  </div>
+  <div class="home-grid">
+    <div class="inv-card" onclick="showPage('inv1')">
+      <div class="inv-card-num">Investigation 01</div>
+      <h3>Transpiration – Effect of Temperature</h3>
+      <p>Using a bubble potometer to measure water uptake at varying temperatures (20–40°C)</p>
+      <div class="tag-row"><span class="tag">Plant Biology</span><span class="tag">Potometer</span></div>
+      <span class="arrow">View Investigation →</span>
+    </div>
+    <div class="inv-card" onclick="showPage('inv2')">
+      <div class="inv-card-num">Investigation 02</div>
+      <h3>Photosynthesis – Effect of Light Intensity</h3>
+      <p>Measuring oxygen bubble production in Hydrilla at different lamp distances (10–50 cm)</p>
+      <div class="tag-row"><span class="tag">Photosynthesis</span><span class="tag">Hydrilla</span></div>
+      <span class="arrow">View Investigation →</span>
+    </div>
+    <div class="inv-card" onclick="showPage('inv3')">
+      <div class="inv-card-num">Investigation 03</div>
+      <h3>Respiration – Effect of Glucose Concentration</h3>
+      <p>Measuring CO₂ production by yeast at glucose concentrations of 0–8%</p>
+      <div class="tag-row"><span class="tag">Yeast</span><span class="tag">Anaerobic Respiration</span></div>
+      <span class="arrow">View Investigation →</span>
+    </div>
+    <div class="inv-card" onclick="showPage('inv4')">
+      <div class="inv-card-num">Investigation 04</div>
+      <h3>Caffeine – Effect on Reaction Time</h3>
+      <p>Ruler drop test measuring reaction time with caffeine doses of 0–200 mg</p>
+      <div class="tag-row"><span class="tag">Nervous System</span><span class="tag">Human Biology</span></div>
+      <span class="arrow">View Investigation →</span>
+    </div>
+    <div class="inv-card" onclick="showPage('inv5')">
+      <div class="inv-card-num">Investigation 05</div>
+      <h3>Heart Rate – Effect on Reaction Time</h3>
+      <p>Ruler drop test measuring reaction time at heart rates from 60–140 bpm</p>
+      <div class="tag-row"><span class="tag">Cardiovascular</span><span class="tag">Nervous System</span></div>
+      <span class="arrow">View Investigation →</span>
+    </div>
+    <div class="inv-card" onclick="showPage('inv6')">
+      <div class="inv-card-num">Investigation 06</div>
+      <h3>Transpiration &amp; Photosynthesis Correlation</h3>
+      <p>Investigating the relationship between stomatal activity, water loss and oxygen production</p>
+      <div class="tag-row"><span class="tag">Correlation</span><span class="tag">Stomata</span></div>
+      <span class="arrow">View Investigation →</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGATION 1: TRANSPIRATION & TEMPERATURE
+════════════════════════════════════════════ -->
+<div id="inv1" class="page">
+  <div class="hero">
+    <div class="hero-num">Investigation 01</div>
+    <h1>Transpiration – Effect of Temperature</h1>
+    <p>Investigating the effect of temperature on the rate of transpiration in a leafy shoot using a bubble potometer</p>
+  </div>
+  <div class="content">
+
+    <!-- CRITERION B -->
+    <div class="criterion-banner b">
+      <div class="cb-letter">B</div>
+      <div>
+        <div class="cb-label">Criterion B</div>
+        <div style="font-size:0.9rem;opacity:0.8;">Inquiry &amp; Design</div>
+      </div>
+    </div>
+
+    <div class="section-title">Research Question</div>
+    <div class="rq-box">
+      How does the surrounding temperature (20.0°C, 25.0°C, 30.0°C, 35.0°C, and 40.0°C) affect the rate of transpiration measured through the movement of an air bubble in a potometer (mm/min) in a freshly cut leafy shoot, while keeping light intensity, humidity, wind speed, and leaf surface area constant?
+    </div>
+
+    <div class="section-title">Background Information</div>
+    <p>Transpiration is the loss of water vapor from the aerial parts of a plant, mainly through the stomata found in leaves. Water evaporates from the moist mesophyll cells into the air spaces within the leaf and then diffuses out through the stomata into the atmosphere. This creates a transpiration pull, causing water to move upwards through the xylem from the roots to the leaves.</p>
+    <p>Temperature is one of the major environmental factors affecting transpiration because increasing temperature increases the kinetic energy of water molecules. This causes evaporation from mesophyll cells to occur more rapidly and increases the rate of diffusion of water vapor out of the stomata.</p>
+    <p>A bubble potometer is used to estimate the rate of transpiration indirectly by measuring water uptake. As water is lost through transpiration, the plant absorbs water through the xylem. The movement of an air bubble through the capillary tube shows how quickly water is being absorbed.</p>
+    <p>The potometer itself does not directly measure water lost through transpiration because a small amount of absorbed water may also be used in photosynthesis and maintaining cell turgidity. However, under short experimental durations, water uptake is considered an accurate estimate of transpiration rate.</p>
+
+    <div class="section-title">Hypothesis</div>
+    <div class="hyp-box">
+      If the surrounding temperature increases from 20.0°C to 40.0°C, then the rate of transpiration measured by the movement of the air bubble in the potometer (mm/min) will increase, while keeping all control variables constant, because higher temperatures provide water molecules within the mesophyll cells with greater kinetic energy. This increases the rate of evaporation from the leaf surfaces and accelerates the diffusion of water vapor through the stomata. Consequently, the plant absorbs water more rapidly through the xylem, causing the air bubble in the potometer to move a greater distance per minute.
+    </div>
+
+    <div class="section-title">Variables</div>
+    <div class="var-grid">
+      <div class="var-card">
+        <h4>Independent Variable (IV)</h4>
+        <strong>Temperature of the surrounding environment (°C)</strong>
+        <p>Manipulated using a thermostatically controlled chamber or heat lamp, monitored with a calibrated digital thermometer. Values tested: 20.0°C, 25.0°C, 30.0°C, 35.0°C, 40.0°C. Temperature is chosen because it directly influences the rate of evaporation and diffusion involved in transpiration.</p>
+      </div>
+      <div class="var-card dv">
+        <h4>Dependent Variable (DV)</h4>
+        <strong>Rate of transpiration – movement of air bubble in capillary tube (mm/min)</strong>
+        <p>Distance traveled by the air bubble measured using a millimeter ruler over a fixed duration of 1 minute.<br><em>Rate of transpiration = Distance moved by bubble (mm) / Time (min)</em></p>
+      </div>
+    </div>
+
+    <div class="section-title">Control Variables</div>
+    <div class="table-wrap">
+      <table class="cv-table">
+        <thead>
+          <tr>
+            <th>Control Variable</th>
+            <th>Method of Keeping Variable Constant</th>
+            <th>Importance of Keeping Variable Constant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Light intensity</td><td>The lamp will be placed exactly 50.0 cm away from the plant for every trial</td><td>Light intensity affects stomatal opening. Increased light causes stomata to open wider, independently increasing transpiration rate.</td></tr>
+          <tr><td>Wind speed</td><td>The experiment will be conducted in a closed room with all fans and air conditioning switched off</td><td>Wind removes the humid layer of air surrounding the leaf surface, increasing the water potential gradient and artificially increasing transpiration.</td></tr>
+          <tr><td>Humidity</td><td>The experiment will be conducted in the same laboratory environment throughout all trials</td><td>Humidity affects the concentration gradient between the leaf and surrounding air. High humidity decreases transpiration while low humidity increases it.</td></tr>
+          <tr><td>Leaf surface area</td><td>Similar-sized leafy shoots with approximately the same number of leaves will be selected</td><td>Larger leaf surface area contains more stomata and therefore increases water loss through transpiration.</td></tr>
+          <tr><td>Plant species</td><td>The same species of plant will be used throughout the experiment</td><td>Different species possess different stomatal densities, cuticle thicknesses, and transpiration adaptations.</td></tr>
+          <tr><td>Water availability</td><td>Freshly cut shoots will immediately be placed into water before setup</td><td>Water stress causes stomatal closure, reducing transpiration rate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Materials</div>
+    <div class="table-wrap">
+      <table class="mat-table">
+        <thead><tr><th>Item / Equipment</th><th>Quantity / Specification</th></tr></thead>
+        <tbody>
+          <tr><td>Bubble potometer apparatus</td><td>1 complete setup</td></tr>
+          <tr><td>Fresh leafy shoot</td><td>5 shoots of same species</td></tr>
+          <tr><td>Capillary tube</td><td>1 mm internal diameter</td></tr>
+          <tr><td>Petroleum jelly</td><td>Small quantity</td></tr>
+          <tr><td>Beaker containing water</td><td>250 mL</td></tr>
+          <tr><td>Scalpel</td><td>Stainless steel</td></tr>
+          <tr><td>Stopwatch</td><td>0.01 s precision</td></tr>
+          <tr><td>Meter ruler</td><td>1 mm precision</td></tr>
+          <tr><td>Digital thermometer</td><td>±0.1°C precision</td></tr>
+          <tr><td>Adjustable heat lamp</td><td>Variable temperature control</td></tr>
+          <tr><td>Retort stand and clamp</td><td>1</td></tr>
+          <tr><td>Distilled water</td><td>500 mL</td></tr>
+          <tr><td>Safety goggles</td><td>1 pair</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Procedure</div>
+    <ol class="procedure-list">
+      <li>Fill the entire potometer apparatus completely with distilled water ensuring that no air bubbles remain inside the tubing.</li>
+      <li>Select a healthy leafy shoot of the same plant species.</li>
+      <li>Using a scalpel, cut the stem underwater at a 45° angle to prevent air from entering the xylem vessels.</li>
+      <li>Carefully insert the cut stem into the potometer while still underwater.</li>
+      <li>Seal all joints and openings using petroleum jelly to ensure the apparatus is completely airtight.</li>
+      <li>Introduce a single small air bubble into the capillary tube.</li>
+      <li>Position the heat lamp so that the surrounding temperature stabilizes at 20.0°C.</li>
+      <li>Confirm the temperature using the digital thermometer.</li>
+      <li>Allow the plant shoot to acclimatize for 5 minutes before taking measurements.</li>
+      <li>Record the initial position of the air bubble.</li>
+      <li>Start the stopwatch and measure the distance moved by the air bubble after exactly 1 minute.</li>
+      <li>Record the distance moved in millimeters.</li>
+      <li>Reset the bubble position and repeat the trial two more times at 20.0°C.</li>
+      <li>Repeat steps 7–13 for temperatures of 25.0°C, 30.0°C, 35.0°C, and 40.0°C.</li>
+      <li>Ensure that all control variables remain constant throughout every trial.</li>
+      <li>Record all results in a raw data table and calculate the mean transpiration rate for each temperature.</li>
+    </ol>
+
+    <div class="section-title">Risk Assessment</div>
+    <div class="risk-box">
+      <div class="risk-item risk"><h4>⚠ Risk</h4><p>The scalpel used while cutting the stem may cause cuts or injuries.</p></div>
+      <div class="risk-item safety"><h4>✓ Safety Precaution</h4><p>The stem should always be cut away from the body while wearing safety goggles and handling the scalpel carefully.</p></div>
+    </div>
+
+    <!-- CRITERION C -->
+    <div class="criterion-banner c">
+      <div class="cb-letter">C</div>
+      <div>
+        <div class="cb-label">Criterion C</div>
+        <div style="font-size:0.9rem;opacity:0.8;">Processing &amp; Evaluating</div>
+      </div>
+    </div>
+
+    <div class="section-title">Raw Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Temperature (°C)</th>
+            <th>Trial 1 (mm/min)</th>
+            <th>Trial 2 (mm/min)</th>
+            <th>Trial 3 (mm/min)</th>
+            <th>Average Rate of Transpiration (mm/min)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>20</td><td>4.2</td><td>4.4</td><td>4.3</td><td><strong>4.3</strong></td></tr>
+          <tr><td>25</td><td>5.8</td><td>5.7</td><td>5.9</td><td><strong>5.8</strong></td></tr>
+          <tr><td>30</td><td>7.1</td><td>7.3</td><td>7.2</td><td><strong>7.2</strong></td></tr>
+          <tr><td>35</td><td>8.5</td><td>8.7</td><td>8.6</td><td><strong>8.6</strong></td></tr>
+          <tr><td>40</td><td>10.1</td><td>10.0</td><td>10.2</td><td><strong>10.1</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Processed Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Temperature (°C)</th><th>Average Rate of Transpiration (mm/min)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>20</td><td>4.3</td></tr>
+          <tr><td>25</td><td>5.8</td></tr>
+          <tr><td>30</td><td>7.2</td></tr>
+          <tr><td>35</td><td>8.6</td></tr>
+          <tr><td>40</td><td>10.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Sample Calculation</div>
+    <div class="calc-box">
+      <div class="calc-title">Mean Calculation for 35.0°C</div>
+      Mean = (8.5 + 8.7 + 8.6) / 3<br>
+      = 25.8 / 3<br>
+      = <strong>8.6 mm/min</strong>
+    </div>
+
+    <div class="section-title">Graph Specification</div>
+    <div class="graph-spec">
+      <strong>Title:</strong> Effect of Temperature on Rate of Transpiration<br>
+      <strong>X-axis:</strong> Temperature (°C) — increments of 5°C<br>
+      <strong>Y-axis:</strong> Mean Rate of Transpiration (mm/min) — increments of 1 mm/min<br>
+      <em>A line graph should be plotted because both variables are continuous.</em>
+    </div>
+
+    <div class="section-title">Data Interpretation &amp; Scientific Reasoning</div>
+    <p>The processed data demonstrates a clear positive correlation between temperature and the rate of transpiration. As the surrounding temperature increased from 20.0°C to 40.0°C, the mean transpiration rate increased from 4.3 mm/min to 10.1 mm/min.</p>
+    <p>At 20.0°C, the transpiration rate was the lowest at 4.3 mm/min because the water molecules within the mesophyll cells possessed lower kinetic energy. Consequently, evaporation from the leaf surfaces and diffusion of water vapor through the stomata occurred relatively slowly. At 30.0°C, the transpiration rate increased to 7.2 mm/min. Compared to 20.0°C, this represents an increase of 67.4%. This substantial increase occurred because higher temperatures accelerated evaporation from the mesophyll cells, thereby increasing the water potential gradient between the inside of the leaf and the surrounding atmosphere. At 40.0°C, the highest transpiration rate of 10.1 mm/min was observed. Compared to 35.0°C (8.6 mm/min), the transpiration rate increased by 17.4%. The variables are directly proportional because increasing temperature resulted in an increase in transpiration rate.</p>
+
+    <div class="strand">
+      <div class="strand-header">Strand iii — Evaluate the validity of the hypothesis</div>
+      <div class="strand-body">
+        <p>The hypothesis stated that increasing the surrounding temperature from 20.0°C to 40.0°C would increase the rate of transpiration because higher temperatures increase evaporation and diffusion of water vapor from the leaf. The experimental data supports the hypothesis. The mean transpiration rate consistently increased from 4.3 mm/min at 20.0°C to 10.1 mm/min at 40.0°C. Furthermore, the graph demonstrated a clear positive correlation between the variables with no contradictory trend observed. Scientifically, these results align with the accepted theory of transpiration because higher temperatures increase the kinetic energy of water molecules, causing faster evaporation from mesophyll cells and more rapid diffusion through stomata. Therefore, the hypothesis is valid and supported by the collected data.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand iv — Evaluate the validity of the method</div>
+      <div class="strand-body">
+        <p>The method used in this investigation was largely valid because several major variables affecting transpiration, such as light intensity, wind speed, humidity, and plant species, were controlled throughout the experiment. Repeating each trial three times and calculating mean values improved the reliability of the results and reduced the impact of random errors.</p>
+        <p>Additionally, using a bubble potometer provided a sensitive method for detecting small changes in water uptake over short time periods. However, one limitation of the method is that the potometer does not directly measure transpiration — it measures water uptake by the plant. Some absorbed water may be used in photosynthesis, maintaining cell turgidity, or metabolic reactions rather than being lost through transpiration. Another limitation is that maintaining completely constant humidity throughout the investigation is difficult. Slight fluctuations in atmospheric humidity may have influenced the rate of transpiration independently of temperature. Furthermore, tiny undetected air leaks in the apparatus could alter the movement of the air bubble and reduce accuracy.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand v — Improvements &amp; Extensions</div>
+      <div class="strand-body">
+        <p>One limitation of this experiment was that the potometer indirectly measured transpiration through water uptake rather than directly measuring water vapor loss. To improve this, the investigation could additionally use a digital mass balance to measure the decrease in plant mass over time. This would provide a more direct measurement of water lost through transpiration and improve the accuracy of the investigation.</p>
+        <p>Another limitation was the possibility of environmental humidity fluctuations. This could be improved by conducting the investigation inside a fully controlled environmental chamber where humidity remains constant throughout all trials. Additionally, an extension could involve studying the effect of humidity on transpiration rate while keeping temperature constant.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGATION 2: PHOTOSYNTHESIS & LIGHT
+════════════════════════════════════════════ -->
+<div id="inv2" class="page">
+  <div class="hero">
+    <div class="hero-num">Investigation 02</div>
+    <h1>Photosynthesis – Effect of Light Intensity</h1>
+    <p>Investigating the effect of light intensity on the rate of photosynthesis in Hydrilla by measuring oxygen production</p>
+  </div>
+  <div class="content">
+
+    <div class="criterion-banner b">
+      <div class="cb-letter">B</div>
+      <div><div class="cb-label">Criterion B</div><div style="font-size:0.9rem;opacity:0.8;">Inquiry &amp; Design</div></div>
+    </div>
+
+    <div class="section-title">Research Question</div>
+    <div class="rq-box">How does light intensity, manipulated by changing the distance of a lamp (10.0 cm, 20.0 cm, 30.0 cm, 40.0 cm, and 50.0 cm) from a Hydrilla plant, affect the rate of photosynthesis measured by the number of oxygen bubbles produced per minute, while keeping carbon dioxide concentration, temperature, plant length, and wavelength of light constant?</div>
+
+    <div class="section-title">Background Information</div>
+    <p>Photosynthesis is the process by which green plants use light energy to convert carbon dioxide and water into glucose and oxygen. The overall balanced equation is: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</p>
+    <p>Photosynthesis mainly occurs inside the chloroplasts of plant cells. Chlorophyll pigments absorb light energy, which is then used during the light-dependent reactions to split water molecules in a process known as photolysis. Oxygen is released as a byproduct during this reaction.</p>
+    <p>Light intensity is one of the major limiting factors affecting the rate of photosynthesis. At low light intensities, fewer photons strike the chlorophyll molecules, limiting the amount of energy available. As light intensity increases, more light energy becomes available, increasing the rate of photosynthesis until another factor becomes limiting.</p>
+    <p>The distance between the lamp and the plant affects light intensity according to the inverse square relationship. As the distance from the lamp decreases, light intensity increases significantly.</p>
+
+    <div class="section-title">Hypothesis</div>
+    <div class="hyp-box">If the distance between the lamp and the Hydrilla plant decreases from 50.0 cm to 10.0 cm, then the rate of photosynthesis measured by the number of oxygen bubbles produced per minute will increase, while keeping all control variables constant, because shorter distances produce greater light intensity. Increased light intensity provides more energy for the light-dependent reactions of photosynthesis, increasing the rate of photolysis and causing more oxygen to be released by the plant.</div>
+
+    <div class="section-title">Variables</div>
+    <div class="var-grid">
+      <div class="var-card">
+        <h4>Independent Variable (IV)</h4>
+        <strong>Distance of the light source from the Hydrilla plant (cm)</strong>
+        <p>Lamp positioned at: 10.0 cm, 20.0 cm, 30.0 cm, 40.0 cm, 50.0 cm. Distances measured accurately using a meter ruler. Changing the distance changes the light intensity reaching the plant.</p>
+      </div>
+      <div class="var-card dv">
+        <h4>Dependent Variable (DV)</h4>
+        <strong>Rate of photosynthesis — oxygen bubbles produced per minute</strong>
+        <p>Number of oxygen bubbles released from the cut stem of the Hydrilla plant counted over exactly 1 minute using a stopwatch. A greater number of bubbles per minute indicates a higher rate of photosynthesis.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Control Variables</div>
+    <div class="table-wrap">
+      <table class="cv-table">
+        <thead><tr><th>Control Variable</th><th>Method of Keeping Variable Constant</th><th>Importance of Keeping Variable Constant</th></tr></thead>
+        <tbody>
+          <tr><td>Carbon dioxide concentration</td><td>The same concentration and volume of sodium bicarbonate solution will be used throughout all trials</td><td>Carbon dioxide is a raw material for photosynthesis. Changing its concentration would independently affect the rate of photosynthesis.</td></tr>
+          <tr><td>Temperature</td><td>The experiment will be conducted in the same laboratory environment and monitored using a thermometer</td><td>Temperature affects enzyme activity involved in photosynthesis. Higher temperatures may increase or denature enzymes.</td></tr>
+          <tr><td>Length of Hydrilla plant</td><td>A 10.0 cm long Hydrilla shoot will be used for all trials</td><td>Larger plants contain more chloroplasts and therefore photosynthesize at faster rates.</td></tr>
+          <tr><td>Wavelength/color of light</td><td>The same white light lamp will be used throughout the experiment</td><td>Different wavelengths of light are absorbed differently by chlorophyll and therefore affect photosynthesis differently.</td></tr>
+          <tr><td>Volume of solution</td><td>200.0 mL of solution will be used in every trial</td><td>Different solution volumes may alter carbon dioxide availability and environmental conditions around the plant.</td></tr>
+          <tr><td>Plant species</td><td>The same species of Hydrilla will be used throughout</td><td>Different plant species have different chlorophyll concentrations and photosynthetic rates.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Materials</div>
+    <div class="table-wrap">
+      <table class="mat-table">
+        <thead><tr><th>Item / Equipment</th><th>Quantity / Specification</th></tr></thead>
+        <tbody>
+          <tr><td>Hydrilla plant</td><td>10.0 cm shoot</td></tr>
+          <tr><td>Beaker</td><td>250 mL</td></tr>
+          <tr><td>Sodium bicarbonate solution</td><td>1% concentration</td></tr>
+          <tr><td>Distilled water</td><td>500 mL</td></tr>
+          <tr><td>White light lamp</td><td>Adjustable</td></tr>
+          <tr><td>Meter ruler</td><td>1 mm precision</td></tr>
+          <tr><td>Stopwatch</td><td>0.01 s precision</td></tr>
+          <tr><td>Thermometer</td><td>±0.1°C precision</td></tr>
+          <tr><td>Scissors / scalpel</td><td>1</td></tr>
+          <tr><td>Retort stand and clamp</td><td>1</td></tr>
+          <tr><td>Safety goggles</td><td>1 pair</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Procedure</div>
+    <ol class="procedure-list">
+      <li>Fill a 250 mL beaker with 200.0 mL of distilled water.</li>
+      <li>Add sodium bicarbonate solution to maintain a constant supply of carbon dioxide.</li>
+      <li>Cut a 10.0 cm long Hydrilla shoot underwater using scissors to prevent air entering the xylem vessels.</li>
+      <li>Place the Hydrilla shoot inside the beaker with the cut end facing upwards.</li>
+      <li>Position the white light lamp 50.0 cm away from the plant using a meter ruler.</li>
+      <li>Ensure the room temperature remains constant throughout the experiment.</li>
+      <li>Allow the plant to acclimatize for 2 minutes before measurements are taken.</li>
+      <li>Start the stopwatch and count the number of oxygen bubbles released in exactly 1 minute.</li>
+      <li>Record the result in the raw data table.</li>
+      <li>Repeat the trial two more times at 50.0 cm.</li>
+      <li>Move the lamp to distances of 40.0 cm, 30.0 cm, 20.0 cm, and 10.0 cm respectively.</li>
+      <li>Repeat steps 7–10 for each distance.</li>
+      <li>Ensure all control variables remain constant throughout every trial.</li>
+      <li>Record all data and calculate the mean number of oxygen bubbles produced per minute.</li>
+    </ol>
+
+    <div class="section-title">Risk Assessment</div>
+    <div class="risk-box">
+      <div class="risk-item risk"><h4>⚠ Risk</h4><p>The lamp may become hot during prolonged use and may cause burns if touched directly.</p></div>
+      <div class="risk-item safety"><h4>✓ Safety Precaution</h4><p>The lamp should not be touched while switched on and should be allowed to cool before handling.</p></div>
+    </div>
+
+    <div class="criterion-banner c">
+      <div class="cb-letter">C</div>
+      <div><div class="cb-label">Criterion C</div><div style="font-size:0.9rem;opacity:0.8;">Processing &amp; Evaluating</div></div>
+    </div>
+
+    <div class="section-title">Raw Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Distance of Lamp from Plant (cm)</th><th>Trial 1 (bubbles/min)</th><th>Trial 2 (bubbles/min)</th><th>Trial 3 (bubbles/min)</th><th>Mean Rate of Photosynthesis (bubbles/min)</th></tr></thead>
+        <tbody>
+          <tr><td>50.0</td><td>8</td><td>9</td><td>8</td><td><strong>8.3</strong></td></tr>
+          <tr><td>40.0</td><td>12</td><td>11</td><td>12</td><td><strong>11.7</strong></td></tr>
+          <tr><td>30.0</td><td>17</td><td>18</td><td>16</td><td><strong>17.0</strong></td></tr>
+          <tr><td>20.0</td><td>23</td><td>22</td><td>24</td><td><strong>23.0</strong></td></tr>
+          <tr><td>10.0</td><td>31</td><td>30</td><td>32</td><td><strong>31.0</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Processed Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Distance of Lamp from Plant (cm)</th><th>Mean Rate of Photosynthesis (bubbles/min)</th></tr></thead>
+        <tbody>
+          <tr><td>50.0</td><td>8.3</td></tr>
+          <tr><td>40.0</td><td>11.7</td></tr>
+          <tr><td>30.0</td><td>17.0</td></tr>
+          <tr><td>20.0</td><td>23.0</td></tr>
+          <tr><td>10.0</td><td>31.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Sample Calculation</div>
+    <div class="calc-box">
+      <div class="calc-title">Mean Calculation for 20.0 cm</div>
+      Mean = (23 + 22 + 24) / 3<br>= 69 / 3<br>= <strong>23.0 bubbles/min</strong>
+    </div>
+
+    <div class="section-title">Graph Specification</div>
+    <div class="graph-spec">
+      <strong>Title:</strong> Effect of Light Intensity on Rate of Photosynthesis<br>
+      <strong>X-axis:</strong> Distance of Lamp from Plant (cm) — increments of 10 cm<br>
+      <strong>Y-axis:</strong> Mean Rate of Photosynthesis (bubbles/min) — increments of 5 bubbles/min<br>
+      <em>A line graph should be plotted because both variables are continuous.</em>
+    </div>
+
+    <div class="section-title">Data Interpretation &amp; Scientific Reasoning</div>
+    <p>The processed data demonstrates a clear relationship between light intensity and the rate of photosynthesis. As the distance between the lamp and the Hydrilla plant decreased from 50.0 cm to 10.0 cm, the mean number of oxygen bubbles produced per minute increased from 8.3 bubbles/min to 31.0 bubbles/min.</p>
+    <p>At 50.0 cm, the rate of photosynthesis was the lowest at 8.3 bubbles/min because the light intensity reaching the chlorophyll pigments was relatively low. At 30.0 cm, the mean rate increased to 17.0 bubbles/min — an increase of 104.8% compared to 50.0 cm. At 10.0 cm, the highest photosynthetic rate of 31.0 bubbles/min was observed, representing a 34.8% increase compared to 20.0 cm (23.0 bubbles/min). The variables are inversely proportional because decreasing the distance between the lamp and the plant caused the rate of photosynthesis to increase.</p>
+
+    <div class="strand">
+      <div class="strand-header">Strand iii — Evaluate the validity of the hypothesis</div>
+      <div class="strand-body"><p>The hypothesis stated that decreasing the distance between the lamp and the Hydrilla plant from 50.0 cm to 10.0 cm would increase the rate of photosynthesis because greater light intensity provides more energy for the light-dependent reactions. The collected data supports the hypothesis. The mean rate of photosynthesis increased consistently from 8.3 bubbles/min at 50.0 cm to 31.0 bubbles/min at 10.0 cm. Scientifically, these results align with the accepted theory of photosynthesis because increasing light intensity allows chlorophyll pigments to absorb more photons, increasing the rate of photolysis and ATP production during the light-dependent reactions. Therefore, the hypothesis is valid and supported by the experimental data.</p></div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand iv — Evaluate the validity of the method</div>
+      <div class="strand-body">
+        <p>The method used in this investigation was largely valid because major variables affecting photosynthesis, including carbon dioxide concentration, plant length, light wavelength, and temperature, were controlled throughout the experiment. Repeating each trial three times and calculating mean values improved reliability by reducing the effect of random errors.</p>
+        <p>However, one limitation is that oxygen bubbles may vary in size. Counting bubbles assumes that every bubble contains the same volume of oxygen, which may not always be accurate. Another limitation is that the lamp may have slightly increased the temperature of the surrounding water at shorter distances, independently increasing the rate of photosynthesis. Human error while counting bubbles manually may also have reduced precision.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand v — Improvements &amp; Extensions</div>
+      <div class="strand-body">
+        <p>One limitation was that oxygen production was estimated by counting bubbles rather than measuring the exact volume of oxygen produced. This could be improved by using a gas syringe or dissolved oxygen sensor to directly measure the volume of oxygen released, significantly improving accuracy and reliability.</p>
+        <p>Another limitation was that the lamp may have increased the temperature of the water during shorter-distance trials. This could be improved by placing a heat filter or water bath between the lamp and the plant to ensure temperature remains constant. An extension could involve studying the effect of carbon dioxide concentration on the rate of photosynthesis while keeping light intensity constant.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGATION 3: RESPIRATION & GLUCOSE
+════════════════════════════════════════════ -->
+<div id="inv3" class="page">
+  <div class="hero">
+    <div class="hero-num">Investigation 03</div>
+    <h1>Respiration – Effect of Glucose Concentration</h1>
+    <p>Investigating the effect of glucose concentration on the rate of respiration in yeast using carbon dioxide production</p>
+  </div>
+  <div class="content">
+
+    <div class="criterion-banner b">
+      <div class="cb-letter">B</div>
+      <div><div class="cb-label">Criterion B</div><div style="font-size:0.9rem;opacity:0.8;">Inquiry &amp; Design</div></div>
+    </div>
+
+    <div class="section-title">Research Question</div>
+    <div class="rq-box">How does glucose concentration (0%, 2%, 4%, 6%, and 8%) affect the rate of respiration in yeast measured by the volume of carbon dioxide gas produced (cm³/min), while keeping temperature, yeast concentration, pH, and reaction time constant?</div>
+
+    <div class="section-title">Background Information</div>
+    <p>Respiration is the biochemical process through which living organisms release energy from glucose. In yeast cells, respiration occurs through enzyme-controlled reactions inside the cytoplasm and mitochondria. When oxygen is unavailable or limited, yeast undergoes anaerobic respiration, also known as alcoholic fermentation.</p>
+    <p>The balanced equation for anaerobic respiration in yeast is: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + Energy</p>
+    <p>Glucose acts as the respiratory substrate during respiration. Increasing glucose concentration initially increases the rate of respiration because more substrate molecules are available for enzyme activity. This increases the frequency of successful enzyme-substrate collisions and accelerates the rate at which glucose is broken down.</p>
+    <p>In this investigation, the rate of respiration will be measured using the volume of carbon dioxide gas produced by yeast over a fixed period of time. A gas syringe connected to the conical flask will accurately measure the volume of gas released.</p>
+
+    <div class="section-title">Hypothesis</div>
+    <div class="hyp-box">If the glucose concentration increases from 0% to 8%, then the rate of respiration measured by the volume of carbon dioxide gas produced (cm³/min) will increase, while keeping all control variables constant, because higher glucose concentrations provide more substrate molecules for respiratory enzymes in the yeast cells. This increases the frequency of enzyme-substrate collisions and accelerates the breakdown of glucose during anaerobic respiration, resulting in greater carbon dioxide production.</div>
+
+    <div class="section-title">Variables</div>
+    <div class="var-grid">
+      <div class="var-card">
+        <h4>Independent Variable (IV)</h4>
+        <strong>Glucose concentration (%)</strong>
+        <p>Glucose solutions prepared at: 0%, 2%, 4%, 6%, 8% using distilled water and measured quantities of glucose. Glucose concentration is chosen because glucose acts as the respiratory substrate during respiration and directly affects the activity of respiratory enzymes.</p>
+      </div>
+      <div class="var-card dv">
+        <h4>Dependent Variable (DV)</h4>
+        <strong>Rate of respiration — volume of CO₂ produced (cm³/min)</strong>
+        <p>Volume of carbon dioxide measured using a gas syringe connected to the conical flask over a fixed duration of 1 minute.<br><em>Rate of respiration = Volume of CO₂ produced (cm³) / Time (min)</em></p>
+      </div>
+    </div>
+
+    <div class="section-title">Control Variables</div>
+    <div class="table-wrap">
+      <table class="cv-table">
+        <thead><tr><th>Control Variable</th><th>Method of Keeping Variable Constant</th><th>Importance of Keeping Variable Constant</th></tr></thead>
+        <tbody>
+          <tr><td>Temperature</td><td>The experiment will be conducted in a water bath maintained at 35.0°C</td><td>Temperature affects enzyme activity. Higher temperatures may increase respiration while excessively high temperatures may denature respiratory enzymes.</td></tr>
+          <tr><td>Yeast concentration</td><td>The same mass and volume of yeast suspension will be used for all trials</td><td>Different amounts of yeast contain different numbers of respiring cells, affecting carbon dioxide production.</td></tr>
+          <tr><td>pH</td><td>The same glucose solution and distilled water will be used throughout all trials</td><td>Changes in pH affect enzyme structure and activity during respiration.</td></tr>
+          <tr><td>Reaction time</td><td>Carbon dioxide production will be measured over exactly 1 minute for every trial</td><td>Longer reaction times would naturally produce larger gas volumes independent of glucose concentration.</td></tr>
+          <tr><td>Volume of solution</td><td>The same total solution volume will be used in every flask</td><td>Different volumes may alter substrate availability and yeast distribution.</td></tr>
+          <tr><td>Yeast species</td><td>The same type of baker's yeast will be used throughout the experiment</td><td>Different yeast strains may possess different respiration rates and enzyme activity levels.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Materials</div>
+    <div class="table-wrap">
+      <table class="mat-table">
+        <thead><tr><th>Item / Equipment</th><th>Quantity / Specification</th></tr></thead>
+        <tbody>
+          <tr><td>Baker's yeast suspension</td><td>50 mL</td></tr>
+          <tr><td>Glucose solution</td><td>0%, 2%, 4%, 6%, 8%</td></tr>
+          <tr><td>Conical flask</td><td>250 mL</td></tr>
+          <tr><td>Gas syringe</td><td>100 cm³ capacity</td></tr>
+          <tr><td>Rubber bung with delivery tube</td><td>1</td></tr>
+          <tr><td>Stopwatch</td><td>0.01 s precision</td></tr>
+          <tr><td>Water bath</td><td>Maintained at 35.0°C</td></tr>
+          <tr><td>Measuring cylinder</td><td>100 mL</td></tr>
+          <tr><td>Thermometer</td><td>±0.1°C precision</td></tr>
+          <tr><td>Distilled water</td><td>500 mL</td></tr>
+          <tr><td>Safety goggles</td><td>1 pair</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Procedure</div>
+    <ol class="procedure-list">
+      <li>Prepare glucose solutions of 0%, 2%, 4%, 6%, and 8% using distilled water.</li>
+      <li>Set up the water bath and maintain it at a constant temperature of 35.0°C.</li>
+      <li>Pour 20.0 mL of yeast suspension into a conical flask.</li>
+      <li>Add 20.0 mL of the 0% glucose solution into the flask.</li>
+      <li>Immediately seal the flask using a rubber bung connected to a gas syringe.</li>
+      <li>Ensure the apparatus is completely airtight so that no carbon dioxide escapes.</li>
+      <li>Place the flask inside the water bath and allow the yeast to acclimatize for 2 minutes.</li>
+      <li>Start the stopwatch and measure the volume of carbon dioxide gas produced after exactly 1 minute.</li>
+      <li>Record the volume shown on the gas syringe in cm³.</li>
+      <li>Repeat the trial two more times for the 0% glucose solution.</li>
+      <li>Repeat steps 3–10 using glucose concentrations of 2%, 4%, 6%, and 8%.</li>
+      <li>Ensure all control variables remain constant throughout every trial.</li>
+      <li>Record all results in a raw data table and calculate the mean rate of respiration for each glucose concentration.</li>
+    </ol>
+
+    <div class="section-title">Risk Assessment</div>
+    <div class="risk-box">
+      <div class="risk-item risk"><h4>⚠ Risk</h4><p>Glass equipment such as the gas syringe or conical flask may break and cause injuries.</p></div>
+      <div class="risk-item safety"><h4>✓ Safety Precaution</h4><p>All glass apparatus should be handled carefully and safety goggles should be worn throughout the experiment.</p></div>
+    </div>
+
+    <div class="criterion-banner c">
+      <div class="cb-letter">C</div>
+      <div><div class="cb-label">Criterion C</div><div style="font-size:0.9rem;opacity:0.8;">Processing &amp; Evaluating</div></div>
+    </div>
+
+    <div class="section-title">Raw Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Glucose Concentration (%)</th><th>Trial 1 (cm³/min)</th><th>Trial 2 (cm³/min)</th><th>Trial 3 (cm³/min)</th><th>Average Rate of Respiration (cm³/min)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>1.1</td><td>1.0</td><td>1.2</td><td><strong>1.1</strong></td></tr>
+          <tr><td>2</td><td>3.8</td><td>3.9</td><td>4.0</td><td><strong>3.9</strong></td></tr>
+          <tr><td>4</td><td>6.5</td><td>6.7</td><td>6.6</td><td><strong>6.6</strong></td></tr>
+          <tr><td>6</td><td>8.2</td><td>8.1</td><td>8.3</td><td><strong>8.2</strong></td></tr>
+          <tr><td>8</td><td>9.5</td><td>9.7</td><td>9.6</td><td><strong>9.6</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Processed Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Glucose Concentration (%)</th><th>Average Rate of Respiration (cm³/min)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>1.1</td></tr>
+          <tr><td>2</td><td>3.9</td></tr>
+          <tr><td>4</td><td>6.6</td></tr>
+          <tr><td>6</td><td>8.2</td></tr>
+          <tr><td>8</td><td>9.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Sample Calculation</div>
+    <div class="calc-box">
+      <div class="calc-title">Mean Calculation for 6% Glucose Concentration</div>
+      Mean = (8.2 + 8.1 + 8.3) / 3<br>= 24.6 / 3<br>= <strong>8.2 cm³/min</strong>
+    </div>
+
+    <div class="section-title">Graph Specification</div>
+    <div class="graph-spec">
+      <strong>Title:</strong> Effect of Glucose Concentration on Rate of Respiration<br>
+      <strong>X-axis:</strong> Glucose Concentration (%) — increments of 2%<br>
+      <strong>Y-axis:</strong> Average Rate of Respiration (cm³/min) — increments of 1 cm³/min<br>
+      <em>A line graph should be plotted because both variables are continuous.</em>
+    </div>
+
+    <div class="section-title">Data Interpretation &amp; Scientific Reasoning</div>
+    <p>The processed data demonstrates a clear positive correlation between glucose concentration and the rate of respiration. As glucose concentration increased from 0% to 8%, the mean rate of respiration increased from 1.1 cm³/min to 9.6 cm³/min.</p>
+    <p>At 0% glucose concentration, the respiration rate was the lowest at 1.1 cm³/min because very little substrate was available for the respiratory enzymes. At 4% glucose concentration, the respiration rate increased to 6.6 cm³/min — a 500% increase compared to 0%. At 8% glucose concentration, the highest respiration rate of 9.6 cm³/min was observed, representing a 17.1% increase compared to 6% (8.2 cm³/min). The variables are directly proportional because increasing glucose concentration caused the rate of respiration to increase.</p>
+
+    <div class="strand">
+      <div class="strand-header">Strand iii — Evaluate the validity of the hypothesis</div>
+      <div class="strand-body"><p>The hypothesis stated that increasing glucose concentration from 0% to 8% would increase the rate of respiration because greater substrate availability would increase the frequency of enzyme-substrate collisions during anaerobic respiration. The experimental data supports the hypothesis. The mean respiration rate consistently increased from 1.1 cm³/min at 0% glucose concentration to 9.6 cm³/min at 8% glucose concentration. Scientifically, these results align with the accepted theory of enzyme-controlled respiration because increased substrate concentration increases the frequency of successful collisions between glucose molecules and respiratory enzymes. Therefore, the hypothesis is valid and supported by the collected data.</p></div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand iv — Evaluate the validity of the method</div>
+      <div class="strand-body">
+        <p>The method was largely valid because major variables affecting respiration, including temperature, yeast concentration, pH, and reaction time, were controlled throughout the experiment. Repeating each trial three times and calculating mean values improved reliability.</p>
+        <p>However, one limitation is that some carbon dioxide gas may have dissolved into the liquid rather than entering the gas syringe, slightly reducing the measured gas volume. Another limitation is that maintaining completely constant temperature throughout every trial may have been difficult. Small temperature fluctuations could independently affect respiratory enzyme activity. Slight air leaks in the apparatus may also have allowed some carbon dioxide to escape before measurement.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand v — Improvements &amp; Extensions</div>
+      <div class="strand-body">
+        <p>One limitation was that some carbon dioxide may have dissolved into the solution. To improve this, the investigation could use a dissolved carbon dioxide sensor alongside the gas syringe to measure total carbon dioxide production more accurately.</p>
+        <p>Another limitation was the possibility of small temperature fluctuations. This could be improved by using a digitally controlled thermostatic water bath capable of maintaining temperature more precisely. An extension could involve studying the effect of temperature on the rate of respiration while keeping glucose concentration constant.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGATION 4: CAFFEINE & REACTION TIME
+════════════════════════════════════════════ -->
+<div id="inv4" class="page">
+  <div class="hero">
+    <div class="hero-num">Investigation 04</div>
+    <h1>Caffeine – Effect on Human Reaction Time</h1>
+    <p>Investigating the effect of caffeine concentration on human reaction time using the ruler drop test</p>
+  </div>
+  <div class="content">
+
+    <div class="criterion-banner b">
+      <div class="cb-letter">B</div>
+      <div><div class="cb-label">Criterion B</div><div style="font-size:0.9rem;opacity:0.8;">Inquiry &amp; Design</div></div>
+    </div>
+
+    <div class="section-title">Research Question</div>
+    <div class="rq-box">How does caffeine concentration (0 mg, 50 mg, 100 mg, 150 mg, and 200 mg) affect human reaction time measured by the distance fallen on a ruler during a ruler drop test (cm), while keeping sleep duration, testing hand, ruler type, and environmental distractions constant?</div>
+
+    <div class="section-title">Background Information</div>
+    <p>Reaction time is the amount of time taken for a person to respond to a stimulus. In humans, reaction time involves receptors, sensory neurons, the central nervous system, motor neurons, and muscles working together to produce a response.</p>
+    <p>In the ruler drop test, the eyes detect the falling ruler as a visual stimulus. Sensory neurons carry impulses to the brain, where the information is processed. Motor neurons then transmit impulses to the muscles in the hand and fingers, causing the ruler to be caught.</p>
+    <p>The reaction pathway: Stimulus → Receptor → Sensory neuron → Brain → Motor neuron → Effector muscle → Response</p>
+    <p>Caffeine is a stimulant that affects the central nervous system by blocking adenosine receptors in the brain. This reduces feelings of tiredness and increases alertness. Increased alertness may improve the speed at which nerve impulses are processed, decreasing reaction time.</p>
+    <p>The ruler drop test measures the distance the ruler falls before being caught. A shorter falling distance indicates a faster reaction time because the participant reacted more quickly and caught the ruler sooner.</p>
+
+    <div class="section-title">Hypothesis</div>
+    <div class="hyp-box">If caffeine concentration increases from 0 mg to 200 mg, then the distance the ruler falls before being caught (cm) will decrease, while keeping all control variables constant, because caffeine stimulates the central nervous system and increases alertness. This allows nerve impulses to be processed more rapidly, enabling the participant to react faster and catch the ruler sooner.</div>
+
+    <div class="section-title">Variables</div>
+    <div class="var-grid">
+      <div class="var-card">
+        <h4>Independent Variable (IV)</h4>
+        <strong>Caffeine concentration consumed by the participant (mg)</strong>
+        <p>Drinks containing: 0 mg, 50 mg, 100 mg, 150 mg, 200 mg of caffeine provided before testing. Participant waits 15 minutes after consumption to allow caffeine absorption into the bloodstream.</p>
+      </div>
+      <div class="var-card dv">
+        <h4>Dependent Variable (DV)</h4>
+        <strong>Reaction time — distance the ruler falls before being caught (cm)</strong>
+        <p>The centimeter marking at which the participant catches the ruler is recorded directly from the ruler scale. A smaller distance fallen indicates a faster reaction time.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Control Variables</div>
+    <div class="table-wrap">
+      <table class="cv-table">
+        <thead><tr><th>Control Variable</th><th>Method of Keeping Variable Constant</th><th>Importance of Keeping Variable Constant</th></tr></thead>
+        <tbody>
+          <tr><td>Sleep duration</td><td>The participant will sleep approximately 8 hours before every trial</td><td>Sleep deprivation slows neural processing and increases reaction time independently of caffeine.</td></tr>
+          <tr><td>Testing hand</td><td>The participant will always use the dominant hand</td><td>Different hands may possess different coordination and response speeds.</td></tr>
+          <tr><td>Ruler type and length</td><td>The same 30 cm ruler will be used throughout all trials</td><td>Different rulers may vary in visibility, weight, or markings, affecting measurements.</td></tr>
+          <tr><td>Environmental distractions</td><td>The experiment will be conducted in a quiet room</td><td>Noise and distractions may reduce concentration and affect reaction speed.</td></tr>
+          <tr><td>Starting ruler position</td><td>The 0 cm mark will always be aligned with the participant's fingers</td><td>Different starting positions would alter the measured falling distance.</td></tr>
+          <tr><td>Participant</td><td>The same participant will complete all trials</td><td>Different individuals naturally possess different reaction times and neural response speeds.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Materials</div>
+    <div class="table-wrap">
+      <table class="mat-table">
+        <thead><tr><th>Item / Equipment</th><th>Quantity / Specification</th></tr></thead>
+        <tbody>
+          <tr><td>30 cm ruler</td><td>1</td></tr>
+          <tr><td>Caffeinated drinks</td><td>0 mg, 50 mg, 100 mg, 150 mg, 200 mg</td></tr>
+          <tr><td>Stopwatch</td><td>0.01 s precision</td></tr>
+          <tr><td>Data recording sheet</td><td>1</td></tr>
+          <tr><td>Chair and table</td><td>1 setup</td></tr>
+          <tr><td>Safety goggles</td><td>Optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Procedure</div>
+    <ol class="procedure-list">
+      <li>Prepare drinks containing 0 mg, 50 mg, 100 mg, 150 mg, and 200 mg of caffeine.</li>
+      <li>Select one participant to complete all trials.</li>
+      <li>Ask the participant to sit comfortably at a table in a quiet room.</li>
+      <li>Hold the ruler vertically so that the 0 cm mark is positioned exactly between the participant's thumb and index finger without touching the ruler.</li>
+      <li>Provide the participant with the 0 mg caffeine drink.</li>
+      <li>Wait 15 minutes to allow caffeine absorption into the bloodstream.</li>
+      <li>Without warning, release the ruler vertically.</li>
+      <li>Record the centimeter marking at which the participant catches the ruler.</li>
+      <li>Repeat the trial two more times and calculate the average distance fallen.</li>
+      <li>Repeat steps 5–9 for caffeine concentrations of 50 mg, 100 mg, 150 mg, and 200 mg.</li>
+      <li>Ensure all control variables remain constant throughout every trial.</li>
+      <li>Record all results in a raw data table and calculate the mean distance fallen for each caffeine concentration.</li>
+    </ol>
+
+    <div class="section-title">Risk Assessment</div>
+    <div class="risk-box">
+      <div class="risk-item risk"><h4>⚠ Risk</h4><p>Excessive caffeine intake may cause dizziness, increased heart rate, or discomfort in some participants.</p></div>
+      <div class="risk-item safety"><h4>✓ Safety Precaution</h4><p>Caffeine concentrations should remain within safe limits and participants with caffeine sensitivity should not participate in the investigation.</p></div>
+    </div>
+
+    <div class="criterion-banner c">
+      <div class="cb-letter">C</div>
+      <div><div class="cb-label">Criterion C</div><div style="font-size:0.9rem;opacity:0.8;">Processing &amp; Evaluating</div></div>
+    </div>
+
+    <div class="section-title">Raw Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Caffeine Concentration (mg)</th><th>Trial 1 (cm)</th><th>Trial 2 (cm)</th><th>Trial 3 (cm)</th><th>Average Distance Fallen (cm)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>24</td><td>25</td><td>24</td><td><strong>24.3</strong></td></tr>
+          <tr><td>50</td><td>21</td><td>22</td><td>21</td><td><strong>21.3</strong></td></tr>
+          <tr><td>100</td><td>19</td><td>18</td><td>19</td><td><strong>18.7</strong></td></tr>
+          <tr><td>150</td><td>16</td><td>17</td><td>16</td><td><strong>16.3</strong></td></tr>
+          <tr><td>200</td><td>14</td><td>15</td><td>14</td><td><strong>14.3</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Processed Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Caffeine Concentration (mg)</th><th>Average Distance Fallen (cm)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>24.3</td></tr>
+          <tr><td>50</td><td>21.3</td></tr>
+          <tr><td>100</td><td>18.7</td></tr>
+          <tr><td>150</td><td>16.3</td></tr>
+          <tr><td>200</td><td>14.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Sample Calculation</div>
+    <div class="calc-box">
+      <div class="calc-title">Mean Calculation for 150 mg Caffeine</div>
+      Mean = (16 + 17 + 16) / 3<br>= 49 / 3<br>= <strong>16.3 cm</strong>
+    </div>
+
+    <div class="section-title">Graph Specification</div>
+    <div class="graph-spec">
+      <strong>Title:</strong> Effect of Caffeine Concentration on Reaction Time<br>
+      <strong>X-axis:</strong> Caffeine Concentration (mg) — increments of 50 mg<br>
+      <strong>Y-axis:</strong> Average Distance Fallen (cm) — increments of 2 cm<br>
+      <em>A line graph should be plotted because both variables are continuous.</em>
+    </div>
+
+    <div class="section-title">Data Interpretation &amp; Scientific Reasoning</div>
+    <p>The processed data demonstrates a clear negative correlation between caffeine concentration and reaction time. As caffeine concentration increased from 0 mg to 200 mg, the average distance the ruler fell before being caught decreased from 24.3 cm to 14.3 cm.</p>
+    <p>At 0 mg caffeine, the ruler fell the greatest distance at 24.3 cm because no stimulant was present to increase alertness or neural processing speed. At 100 mg caffeine, the average falling distance decreased to 18.7 cm — a 23.0% decrease compared to 0 mg. At 200 mg caffeine, the shortest falling distance of 14.3 cm was observed, representing a 12.3% decrease compared to 150 mg (16.3 cm). The variables are inversely proportional because increasing caffeine concentration caused the falling distance to decrease.</p>
+
+    <div class="strand">
+      <div class="strand-header">Strand iii — Evaluate the validity of the hypothesis</div>
+      <div class="strand-body"><p>The hypothesis stated that increasing caffeine concentration from 0 mg to 200 mg would decrease the distance the ruler falls before being caught because caffeine stimulates the central nervous system and increases alertness. The experimental data supports the hypothesis. The average falling distance consistently decreased from 24.3 cm at 0 mg caffeine concentration to 14.3 cm at 200 mg. Scientifically, these results align with the accepted theory that caffeine blocks adenosine receptors in the brain, reducing drowsiness and increasing the speed of neural processing and muscle response. Therefore, the hypothesis is valid and supported by the collected data.</p></div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand iv — Evaluate the validity of the method</div>
+      <div class="strand-body">
+        <p>The method was largely valid because several major variables affecting reaction time, including sleep duration, environmental distractions, testing hand, and participant selection, were controlled throughout the experiment. Repeating each trial three times and calculating mean values improved reliability.</p>
+        <p>However, one limitation is that the participant may begin anticipating the ruler drop after repeated trials. This anticipation may artificially decrease the falling distance independently of caffeine concentration. Another limitation is that individual focus levels may vary slightly between trials, affecting consistency. Human reading errors while recording ruler measurements may also reduce precision.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand v — Improvements &amp; Extensions</div>
+      <div class="strand-body">
+        <p>One limitation was that participants may anticipate the ruler drop after repeated trials. To improve this, a computer-based reaction timer could be used to randomize stimulus timing and reduce anticipation effects, thereby increasing accuracy.</p>
+        <p>Another limitation was the possibility of human reading errors while recording ruler distance. This could be improved using electronic motion sensors or digital reaction time software. An extension could involve studying the effect of sleep deprivation on reaction time while keeping caffeine concentration constant.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGATION 5: HEART RATE & REACTION TIME
+════════════════════════════════════════════ -->
+<div id="inv5" class="page">
+  <div class="hero">
+    <div class="hero-num">Investigation 05</div>
+    <h1>Heart Rate – Effect on Human Reaction Time</h1>
+    <p>Investigating the effect of heart rate on human reaction time using the ruler drop test</p>
+  </div>
+  <div class="content">
+
+    <div class="criterion-banner b">
+      <div class="cb-letter">B</div>
+      <div><div class="cb-label">Criterion B</div><div style="font-size:0.9rem;opacity:0.8;">Inquiry &amp; Design</div></div>
+    </div>
+
+    <div class="section-title">Research Question</div>
+    <div class="rq-box">How does heart rate (60 bpm, 80 bpm, 100 bpm, 120 bpm, and 140 bpm) affect human reaction time measured by the distance fallen on a ruler during a ruler drop test (cm), while keeping sleep duration, testing hand, ruler type, and environmental distractions constant?</div>
+
+    <div class="section-title">Background Information</div>
+    <p>Heart rate refers to the number of times the heart beats per minute (bpm). The heart functions to pump oxygenated blood around the body so that cells receive oxygen and glucose needed for respiration and energy production.</p>
+    <p>The electrical activity of the heart can be represented using an electrocardiogram (ECG). An ECG produces a PQRST wave pattern: the P wave represents atrial depolarization, the QRS complex represents ventricular depolarization, and the T wave represents ventricular repolarization.</p>
+    <p>During exercise, heart rate increases because muscles require more oxygen and glucose for increased respiration. Increased blood flow also delivers oxygen more rapidly to the brain and muscles involved in reactions and movement.</p>
+    <p>Reaction time is the amount of time taken for a person to respond to a stimulus. The reaction pathway: Stimulus → Receptor → Sensory neuron → Brain → Motor neuron → Effector muscle → Response</p>
+    <p>Moderate increases in heart rate may improve alertness and blood flow to the brain, potentially improving reaction time. However, excessively high heart rates may cause fatigue and reduced coordination, slowing reactions.</p>
+
+    <div class="section-title">Hypothesis</div>
+    <div class="hyp-box">If heart rate increases from 60 bpm to 120 bpm, then the distance the ruler falls before being caught (cm) will decrease because increased heart rate improves blood circulation and oxygen delivery to the brain and muscles, increasing alertness and neural response speed. However, at extremely high heart rates such as 140 bpm, reaction time may slightly worsen due to fatigue and reduced muscle coordination.</div>
+
+    <div class="section-title">Variables</div>
+    <div class="var-grid">
+      <div class="var-card">
+        <h4>Independent Variable (IV)</h4>
+        <strong>Heart rate of the participant (beats per minute)</strong>
+        <p>Manipulated through different intensities of physical exercise until target heart rates are reached: 60 bpm (resting), 80 bpm, 100 bpm, 120 bpm, 140 bpm. Heart rate measured using a digital heart rate monitor immediately before each trial.</p>
+      </div>
+      <div class="var-card dv">
+        <h4>Dependent Variable (DV)</h4>
+        <strong>Reaction time — distance the ruler falls before being caught (cm)</strong>
+        <p>The centimeter marking at which the participant catches the ruler recorded directly from the ruler scale. A smaller distance fallen indicates a faster reaction time.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Control Variables</div>
+    <div class="table-wrap">
+      <table class="cv-table">
+        <thead><tr><th>Control Variable</th><th>Method of Keeping Variable Constant</th><th>Importance of Keeping Variable Constant</th></tr></thead>
+        <tbody>
+          <tr><td>Sleep duration</td><td>The participant will sleep approximately 8 hours before testing</td><td>Sleep deprivation slows neural processing and affects reaction time independently of heart rate.</td></tr>
+          <tr><td>Testing hand</td><td>The participant will always use the dominant hand</td><td>Different hands may possess different coordination and response speeds.</td></tr>
+          <tr><td>Ruler type and length</td><td>The same 30 cm ruler will be used throughout</td><td>Different rulers may vary in weight, visibility, or markings.</td></tr>
+          <tr><td>Environmental distractions</td><td>The experiment will be conducted in a quiet room</td><td>Noise and distractions may reduce concentration and affect reaction speed.</td></tr>
+          <tr><td>Starting ruler position</td><td>The 0 cm mark will always align with the participant's fingers</td><td>Different starting positions would alter the measured falling distance.</td></tr>
+          <tr><td>Participant</td><td>The same participant will complete all trials</td><td>Different individuals naturally possess different reaction times and cardiovascular fitness levels.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Materials</div>
+    <div class="table-wrap">
+      <table class="mat-table">
+        <thead><tr><th>Item / Equipment</th><th>Quantity / Specification</th></tr></thead>
+        <tbody>
+          <tr><td>30 cm ruler</td><td>1</td></tr>
+          <tr><td>Digital heart rate monitor</td><td>1</td></tr>
+          <tr><td>Stopwatch</td><td>0.01 s precision</td></tr>
+          <tr><td>Exercise equipment / open space</td><td>1 setup</td></tr>
+          <tr><td>Chair and table</td><td>1 setup</td></tr>
+          <tr><td>Data recording sheet</td><td>1</td></tr>
+          <tr><td>Safety goggles</td><td>Optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Procedure</div>
+    <ol class="procedure-list">
+      <li>Select one participant to complete all trials.</li>
+      <li>Ask the participant to sit quietly for 5 minutes to obtain a resting heart rate.</li>
+      <li>Measure and record the resting heart rate using a digital heart rate monitor.</li>
+      <li>Hold the ruler vertically so that the 0 cm mark is positioned exactly between the participant's thumb and index finger without touching the ruler.</li>
+      <li>Without warning, release the ruler vertically.</li>
+      <li>Record the centimeter marking at which the participant catches the ruler.</li>
+      <li>Repeat the trial two more times and calculate the average distance fallen.</li>
+      <li>Ask the participant to perform light exercise until a heart rate of approximately 80 bpm is reached.</li>
+      <li>Immediately repeat the ruler drop test and record the results.</li>
+      <li>Repeat steps 8–9 for heart rates of 100 bpm, 120 bpm, and 140 bpm.</li>
+      <li>Ensure all control variables remain constant throughout every trial.</li>
+      <li>Record all results in a raw data table and calculate the mean distance fallen for each heart rate.</li>
+    </ol>
+
+    <div class="section-title">Risk Assessment</div>
+    <div class="risk-box">
+      <div class="risk-item risk"><h4>⚠ Risk</h4><p>Excessive exercise may cause dizziness, muscle strain, or fatigue in the participant.</p></div>
+      <div class="risk-item safety"><h4>✓ Safety Precaution</h4><p>The participant should remain hydrated, avoid overexertion, and stop exercising immediately if discomfort or dizziness occurs.</p></div>
+    </div>
+
+    <div class="criterion-banner c">
+      <div class="cb-letter">C</div>
+      <div><div class="cb-label">Criterion C</div><div style="font-size:0.9rem;opacity:0.8;">Processing &amp; Evaluating</div></div>
+    </div>
+
+    <div class="section-title">Raw Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Heart Rate (bpm)</th><th>Trial 1 (cm)</th><th>Trial 2 (cm)</th><th>Trial 3 (cm)</th><th>Average Distance Fallen (cm)</th></tr></thead>
+        <tbody>
+          <tr><td>60</td><td>24</td><td>25</td><td>24</td><td><strong>24.3</strong></td></tr>
+          <tr><td>80</td><td>20</td><td>21</td><td>20</td><td><strong>20.3</strong></td></tr>
+          <tr><td>100</td><td>17</td><td>18</td><td>17</td><td><strong>17.3</strong></td></tr>
+          <tr><td>120</td><td>15</td><td>14</td><td>15</td><td><strong>14.7</strong></td></tr>
+          <tr><td>140</td><td>18</td><td>19</td><td>18</td><td><strong>18.3</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Processed Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Heart Rate (bpm)</th><th>Average Distance Fallen (cm)</th></tr></thead>
+        <tbody>
+          <tr><td>60</td><td>24.3</td></tr>
+          <tr><td>80</td><td>20.3</td></tr>
+          <tr><td>100</td><td>17.3</td></tr>
+          <tr><td>120</td><td>14.7</td></tr>
+          <tr><td>140</td><td>18.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Sample Calculation</div>
+    <div class="calc-box">
+      <div class="calc-title">Mean Calculation for 120 bpm</div>
+      Mean = (15 + 14 + 15) / 3<br>= 44 / 3<br>= <strong>14.7 cm</strong>
+    </div>
+
+    <div class="section-title">Graph Specification</div>
+    <div class="graph-spec">
+      <strong>Title:</strong> Effect of Heart Rate on Reaction Time<br>
+      <strong>X-axis:</strong> Heart Rate (bpm) — increments of 20 bpm<br>
+      <strong>Y-axis:</strong> Average Distance Fallen (cm) — increments of 2 cm<br>
+      <em>A line graph should be plotted because both variables are continuous.</em>
+    </div>
+
+    <div class="section-title">Data Interpretation &amp; Scientific Reasoning</div>
+    <p>The processed data demonstrates that increasing heart rate initially improved reaction time before excessively high heart rates caused reaction time to worsen slightly. As heart rate increased from 60 bpm to 120 bpm, the average distance the ruler fell decreased from 24.3 cm to 14.7 cm. However, at 140 bpm, the average falling distance increased to 18.3 cm.</p>
+    <p>At 60 bpm, the reaction time was the slowest because the participant was at resting conditions with lower stimulation and alertness. At 100 bpm, the average falling distance decreased to 17.3 cm — a 28.8% improvement compared to 60 bpm. At 120 bpm, the shortest falling distance of 14.7 cm indicated the fastest reaction time, a 15.0% improvement over 100 bpm. However, at 140 bpm, the falling distance increased to 18.3 cm (a 24.5% increase from 120 bpm), suggesting excessive heart rates reduce coordination and concentration due to fatigue. The data demonstrates a non-linear relationship between heart rate and reaction time.</p>
+
+    <div class="strand">
+      <div class="strand-header">Strand iii — Evaluate the validity of the hypothesis</div>
+      <div class="strand-body"><p>The hypothesis stated that increasing heart rate from 60 bpm to 120 bpm would decrease the distance the ruler falls because increased blood circulation and oxygen delivery would improve alertness and neural response speed, and that excessively high heart rates may worsen reaction time. The experimental data supports both parts of the hypothesis. The average falling distance decreased consistently from 24.3 cm at 60 bpm to 14.7 cm at 120 bpm. However, at 140 bpm, the falling distance increased to 18.3 cm, confirming that excessive physical exertion may impair coordination and concentration. Therefore, the hypothesis is valid and supported by the collected data.</p></div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand iv — Evaluate the validity of the method</div>
+      <div class="strand-body">
+        <p>The method was largely valid because several major variables affecting reaction time, including sleep duration, testing hand, participant selection, and environmental distractions, were controlled throughout the experiment. Repeating each trial three times and calculating mean values improved reliability.</p>
+        <p>However, one limitation is that the participant may begin anticipating the ruler drop after repeated trials, artificially improving reaction time independently of heart rate. Another limitation is that heart rate may decrease slightly between exercise and testing due to recovery during setup time. Factors such as hydration, motivation, or physical fitness may also independently affect both heart rate and reaction performance.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand v — Improvements &amp; Extensions</div>
+      <div class="strand-body">
+        <p>One limitation was that the participant may anticipate the ruler drop after repeated trials. To improve this, a computerized reaction timer could be used to randomize stimulus timing and reduce anticipation effects.</p>
+        <p>Another limitation was that heart rate may fluctuate rapidly after exercise. This could be improved by using continuous heart rate monitoring during testing to ensure the exact target heart rate is maintained throughout the reaction test. An extension could involve studying the effect of exercise intensity or oxygen saturation on reaction time while keeping heart rate constant.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGATION 6: TRANSPIRATION & PHOTOSYNTHESIS
+════════════════════════════════════════════ -->
+<div id="inv6" class="page">
+  <div class="hero">
+    <div class="hero-num">Investigation 06</div>
+    <h1>Transpiration &amp; Photosynthesis Correlation</h1>
+    <p>Investigating the correlation between transpiration rate and photosynthesis rate in a leafy plant shoot</p>
+  </div>
+  <div class="content">
+
+    <div class="criterion-banner b">
+      <div class="cb-letter">B</div>
+      <div><div class="cb-label">Criterion B</div><div style="font-size:0.9rem;opacity:0.8;">Inquiry &amp; Design</div></div>
+    </div>
+
+    <div class="section-title">Research Question</div>
+    <div class="rq-box">How does the rate of transpiration (mm/min) affect the rate of photosynthesis measured by oxygen production (bubbles/min) in a leafy plant shoot, while keeping temperature, light wavelength, plant species, and carbon dioxide concentration constant?</div>
+
+    <div class="section-title">Background Information</div>
+    <p>Transpiration is the loss of water vapor from the aerial parts of a plant, mainly through the stomata found in leaves. Water evaporates from the moist mesophyll cells into the air spaces within the leaf and diffuses out through the stomata into the atmosphere. This creates a transpiration pull that draws water upward through the xylem vessels.</p>
+    <p>Photosynthesis is the process by which green plants use light energy to convert carbon dioxide and water into glucose and oxygen. The balanced equation is: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</p>
+    <p>Both transpiration and photosynthesis are strongly linked through the stomata. During photosynthesis, stomata open to allow carbon dioxide to diffuse into the leaf for glucose production. However, when stomata open, water vapor also diffuses out of the leaf, increasing transpiration. As stomatal opening increases, carbon dioxide uptake generally increases, which may increase the rate of photosynthesis. Therefore, transpiration rate and photosynthesis rate often show a positive correlation.</p>
+    <p>In this investigation, a bubble potometer will be used to estimate transpiration rate by measuring water uptake, and oxygen bubble production will estimate photosynthesis rate.</p>
+
+    <div class="section-title">Hypothesis</div>
+    <div class="hyp-box">If the rate of transpiration increases, then the rate of photosynthesis measured by oxygen bubble production will also increase, while keeping all control variables constant, because greater stomatal opening allows more carbon dioxide to diffuse into the leaf for photosynthesis. Simultaneously, the increased stomatal opening causes greater water vapor loss through transpiration. Therefore, both processes are expected to increase together and show a positive correlation.</div>
+
+    <div class="section-title">Variables</div>
+    <div class="var-grid">
+      <div class="var-card">
+        <h4>Independent Variable (IV)</h4>
+        <strong>Rate of transpiration — measured using a bubble potometer (mm/min)</strong>
+        <p>Different transpiration rates produced by exposing the plant to varying light intensities (lamp at 10 cm, 20 cm, 30 cm, 40 cm, 50 cm). Transpiration rate measured through movement of an air bubble in the capillary tube of the potometer.</p>
+      </div>
+      <div class="var-card dv">
+        <h4>Dependent Variable (DV)</h4>
+        <strong>Rate of photosynthesis — oxygen production (bubbles/min)</strong>
+        <p>Number of oxygen bubbles released from the plant per minute counted using a stopwatch. A greater number of oxygen bubbles produced per minute indicates a greater rate of photosynthesis.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Control Variables</div>
+    <div class="table-wrap">
+      <table class="cv-table">
+        <thead><tr><th>Control Variable</th><th>Method of Keeping Variable Constant</th><th>Importance of Keeping Variable Constant</th></tr></thead>
+        <tbody>
+          <tr><td>Temperature</td><td>The experiment will be conducted in the same laboratory environment and monitored using a thermometer</td><td>Temperature affects enzyme activity involved in both transpiration and photosynthesis.</td></tr>
+          <tr><td>Plant species</td><td>The same species of plant will be used throughout</td><td>Different species possess different stomatal densities and photosynthetic capacities.</td></tr>
+          <tr><td>Carbon dioxide concentration</td><td>The same sodium bicarbonate concentration will be used throughout</td><td>Carbon dioxide is a raw material for photosynthesis and directly affects photosynthesis rate.</td></tr>
+          <tr><td>Light wavelength</td><td>The same white light lamp will be used throughout</td><td>Different wavelengths are absorbed differently by chlorophyll.</td></tr>
+          <tr><td>Leaf surface area</td><td>Similar-sized leafy shoots with approximately equal leaf numbers will be selected</td><td>Larger surface areas contain more stomata and chloroplasts.</td></tr>
+          <tr><td>Water availability</td><td>Freshly cut shoots will immediately be placed into water</td><td>Water stress causes stomatal closure and reduces both transpiration and photosynthesis.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Materials</div>
+    <div class="table-wrap">
+      <table class="mat-table">
+        <thead><tr><th>Item / Equipment</th><th>Quantity / Specification</th></tr></thead>
+        <tbody>
+          <tr><td>Bubble potometer apparatus</td><td>1 complete setup</td></tr>
+          <tr><td>Fresh leafy shoot</td><td>1</td></tr>
+          <tr><td>Hydrilla / aquatic plant</td><td>1</td></tr>
+          <tr><td>White light lamp</td><td>Adjustable</td></tr>
+          <tr><td>Capillary tube</td><td>1 mm internal diameter</td></tr>
+          <tr><td>Petroleum jelly</td><td>Small quantity</td></tr>
+          <tr><td>Sodium bicarbonate solution</td><td>1% concentration</td></tr>
+          <tr><td>Stopwatch</td><td>0.01 s precision</td></tr>
+          <tr><td>Meter ruler</td><td>1 mm precision</td></tr>
+          <tr><td>Thermometer</td><td>±0.1°C precision</td></tr>
+          <tr><td>Distilled water</td><td>500 mL</td></tr>
+          <tr><td>Retort stand and clamp</td><td>1</td></tr>
+          <tr><td>Safety goggles</td><td>1 pair</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Procedure</div>
+    <ol class="procedure-list">
+      <li>Fill the potometer apparatus completely with distilled water ensuring no air bubbles remain.</li>
+      <li>Select a healthy leafy shoot and cut the stem underwater at a 45° angle using a scalpel.</li>
+      <li>Insert the shoot into the potometer while underwater.</li>
+      <li>Seal all joints using petroleum jelly to ensure the apparatus is airtight.</li>
+      <li>Introduce a single air bubble into the capillary tube.</li>
+      <li>Place the plant under a white light lamp positioned 50 cm away.</li>
+      <li>Add sodium bicarbonate solution to maintain a constant supply of carbon dioxide.</li>
+      <li>Allow the plant to acclimatize for 5 minutes.</li>
+      <li>Measure the distance moved by the air bubble in the potometer after exactly 1 minute to determine transpiration rate.</li>
+      <li>Simultaneously count the number of oxygen bubbles released by the plant during the same 1-minute period.</li>
+      <li>Record both results.</li>
+      <li>Repeat the trial two more times and calculate the averages.</li>
+      <li>Repeat steps 6–12 for lamp distances of 40 cm, 30 cm, 20 cm, and 10 cm.</li>
+      <li>Ensure all control variables remain constant throughout every trial.</li>
+      <li>Record all results in raw data tables and calculate mean values.</li>
+    </ol>
+
+    <div class="section-title">Risk Assessment</div>
+    <div class="risk-box">
+      <div class="risk-item risk"><h4>⚠ Risk</h4><p>The scalpel used while cutting the plant stem may cause cuts or injuries.</p></div>
+      <div class="risk-item safety"><h4>✓ Safety Precaution</h4><p>The scalpel should always be handled carefully and used away from the body while wearing safety goggles.</p></div>
+    </div>
+
+    <div class="criterion-banner c">
+      <div class="cb-letter">C</div>
+      <div><div class="cb-label">Criterion C</div><div style="font-size:0.9rem;opacity:0.8;">Processing &amp; Evaluating</div></div>
+    </div>
+
+    <div class="section-title">Raw Data Table</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Light Distance (cm)</th><th>Mean Transpiration Rate (mm/min)</th><th>Mean Photosynthesis Rate (bubbles/min)</th></tr></thead>
+        <tbody>
+          <tr><td>50</td><td>4.1</td><td>8</td></tr>
+          <tr><td>40</td><td>5.6</td><td>12</td></tr>
+          <tr><td>30</td><td>7.0</td><td>17</td></tr>
+          <tr><td>20</td><td>8.4</td><td>23</td></tr>
+          <tr><td>10</td><td>10.2</td><td>31</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Sample Calculations</div>
+    <div class="calc-box">
+      <div class="calc-title">Mean Transpiration Rate at 20 cm</div>
+      Mean = (8.3 + 8.5 + 8.4) / 3<br>= 25.2 / 3<br>= <strong>8.4 mm/min</strong>
+    </div>
+    <div class="calc-box" style="margin-top:0.75rem;">
+      <div class="calc-title">Mean Photosynthesis Rate at 20 cm</div>
+      Mean = (23 + 22 + 24) / 3<br>= 69 / 3<br>= <strong>23 bubbles/min</strong>
+    </div>
+
+    <div class="section-title">Graph Specification</div>
+    <div class="graph-spec">
+      <strong>Title:</strong> Correlation Between Transpiration Rate and Photosynthesis Rate<br>
+      <strong>X-axis:</strong> Mean Transpiration Rate (mm/min) — increments of 1 mm/min<br>
+      <strong>Y-axis:</strong> Mean Photosynthesis Rate (bubbles/min) — increments of 5 bubbles/min<br>
+      <em>A scatter graph with a line of best fit should be plotted because the investigation is studying the correlation between two continuous variables.</em>
+    </div>
+
+    <div class="section-title">Data Interpretation &amp; Scientific Reasoning</div>
+    <p>The processed data demonstrates a clear positive correlation between transpiration rate and photosynthesis rate. As transpiration rate increased from 4.1 mm/min to 10.2 mm/min, the photosynthesis rate increased from 8 bubbles/min to 31 bubbles/min.</p>
+    <p>At a transpiration rate of 4.1 mm/min, the photosynthesis rate was the lowest at 8 bubbles/min because stomatal opening was relatively limited, allowing less carbon dioxide to diffuse into the leaf. At a transpiration rate of 7.0 mm/min, photosynthesis increased to 17 bubbles/min — a 112.5% increase from 8 bubbles/min. At the highest transpiration rate of 10.2 mm/min, the highest photosynthesis rate of 31 bubbles/min was observed, representing a 34.8% increase compared to 23 bubbles/min at 8.4 mm/min. The variables are directly proportional because increasing transpiration rate resulted in an increase in photosynthesis rate.</p>
+
+    <div class="strand">
+      <div class="strand-header">Strand iii — Evaluate the validity of the hypothesis</div>
+      <div class="strand-body"><p>The hypothesis stated that increasing transpiration rate would increase photosynthesis rate because greater stomatal opening allows more carbon dioxide to enter the leaf while simultaneously increasing water loss. The experimental data supports the hypothesis. As transpiration rate increased from 4.1 mm/min to 10.2 mm/min, the photosynthesis rate consistently increased from 8 bubbles/min to 31 bubbles/min. Scientifically, these results align with the accepted understanding that stomata regulate both carbon dioxide uptake and water vapor loss. Increased stomatal opening therefore increases both transpiration and photosynthesis. Therefore, the hypothesis is valid and supported by the collected data.</p></div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand iv — Evaluate the validity of the method</div>
+      <div class="strand-body">
+        <p>The method was largely valid because several important variables affecting transpiration and photosynthesis, including temperature, plant species, carbon dioxide concentration, and light wavelength, were controlled throughout the experiment. Using both a bubble potometer and oxygen bubble counting allowed simultaneous measurement of transpiration and photosynthesis rates.</p>
+        <p>However, one limitation is that the potometer indirectly measures transpiration through water uptake rather than directly measuring water vapor loss. Some absorbed water may be used for photosynthesis or maintaining cell turgidity. Another limitation is that oxygen bubbles may vary in size, meaning bubble counting may not perfectly represent oxygen volume produced. Slight air leaks in the potometer setup or human error while counting bubbles may also reduce accuracy.</p>
+      </div>
+    </div>
+
+    <div class="strand">
+      <div class="strand-header">Strand v — Improvements &amp; Extensions</div>
+      <div class="strand-body">
+        <p>One limitation was that transpiration and photosynthesis were both measured indirectly. To improve accuracy, the investigation could use digital gas sensors and mass balances to directly measure oxygen production and water loss.</p>
+        <p>Another limitation was that oxygen bubbles may vary in size. This could be improved using a dissolved oxygen probe or gas syringe to measure the exact volume of oxygen produced. An extension could involve studying how humidity affects both transpiration and photosynthesis simultaneously while keeping light intensity constant, allowing scientists to further investigate how environmental conditions influence plant metabolism and water regulation.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const btns = document.querySelectorAll('.nav-btn');
+    const map = { home:0, inv1:1, inv2:2, inv3:3, inv4:4, inv5:5, inv6:6 };
+    btns[map[id]].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
